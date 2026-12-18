@@ -1,6 +1,8 @@
-# The Energy Shock and Public Debt Dynamics in Germany and France
+# Why German and French debt ratios diverged after 2021
 
-[简体中文](README.zh-CN.md) · [Full research report](report.md)
+*The European energy shock, nominal growth and the fiscal cost of stabilising debt*
+
+[简体中文](README.zh-CN.md) · [Full research report](report.md) · [Python analysis](analysis.py)
 
 Germany recorded the higher inflation peak during the European energy crisis. Yet from the end of 2021 to the end of 2024, its public debt fell by 5.96 percentage points of GDP while France’s fell by just 0.15 points. Nominal debt rose in both countries. What accounts for the difference?
 
