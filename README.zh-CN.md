@@ -18,16 +18,21 @@
 
 ![德国与法国 2022—2024 年债务率的年度分解。名义 GDP 增长压低两国的债务率。法国 2024 年的赤字和正向存量—流量调整超过了分母效应。](figures/debt-decomposition.png)
 
+### 期初债务的作用
+
+在[五因素分解](results/gap-attribution.csv)的 120 种替换顺序中，法国较大的初级赤字使差距扩大 5.68 至 5.72 个百分点，较高的期初债务率平均抵消了其中的 4.86 个百分点。[查看分解图](figures/gap-attribution.png)。
+
 ## 复现分析
 
-在仓库根目录使用 Python 3.12 运行：
+在仓库根目录使用 Python 3.14.7 运行：
 
 ```bash
 python -m pip install -r requirements.txt
 python analysis.py
+python -m unittest -v
 ```
 
-脚本从[归档的 Eurostat 数据](data/sources.zh-CN.md)读取输入，可离线重建五张 CSV 表与两幅图。运行时会检查月度数据覆盖率、按公布精度核对收支差与净借贷，并验证年度及累计债务分解恒等式。
+脚本从[归档的 Eurostat 数据](data/sources.zh-CN.md)读取输入，可离线重建六张 CSV 表与三幅图。运行时会检查月度数据覆盖率、按公布精度核对收支差与净借贷，并验证年度及累计债务分解恒等式。
 
 - [年度财政账户](results/annual-fiscal.csv)与[月度 HICP 增速](results/monthly-hicp.csv)
 - [债务率年度分解](results/debt-decomposition.csv)与[2022—2024 年累计结果](results/window-summary.csv)

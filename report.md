@@ -1,10 +1,10 @@
-# The Energy Shock and Public Debt Dynamics in Germany and France
+# Public debt after the European energy shock: a five-factor decomposition for Germany and France
 
 [中文报告](report.zh-CN.md) · [Repository overview](README.md)
 
 ## Abstract
 
-Germany experienced the higher inflation peak during the European energy crisis, yet its public-debt ratio fell by 5.96 percentage points from end-2021 to end-2024. France's ratio fell by just 0.15 points and rebounded by 3.13 points in 2024 alone. Using Eurostat data, this study traces the divergence to differences in primary deficits, interest expenditure, and stock-flow adjustments. Nominal GDP growth reduced the debt ratio in both countries, with a larger cumulative contribution in France. One-year stabilisation scenarios show how the fiscal position inherited from 2024 interacts with slower nominal growth.
+Germany’s debt ratio fell 5.96 percentage points between end-2021 and end-2024, compared with 0.15 in France. Reconstructing both paths from Eurostat accounts reveals two opposing forces. France’s larger primary deficits widened the gap by 5.70 points, while its higher opening debt ratio magnified the effect of nominal growth relative to interest rates and narrowed the gap by 4.86 points. A five-factor Shapley decomposition separates these channels across three observation windows. At 3% nominal growth, the 2024 primary balances fall short of debt stabilisation by 0.92 points of GDP in Germany and 2.55 in France.
 
 ## 1. Comparative design
 
@@ -57,9 +57,31 @@ Nominal debt increased by €192.6 billion in Germany and €477.3 billion in Fr
 
 The similar French endpoints conceal a turning point. In 2024, a 3.71-point primary deficit contribution, 2.05 points of interest, and a 1.15-point stock-flow adjustment pushed debt upward. Nominal GDP growth offset only 3.78 points. Germany's ratio fell by 0.41 points in 2024, with a 1.27-point downward stock-flow adjustment helping offset its weaker denominator effect. [Annual decomposition](results/debt-decomposition.csv) · [Eurostat, October 2026 EDP notification](https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-21102026-ap)
 
+### 4.1 Separating the growth path from the debt inherited in 2021
+
+The annual accounts give France a 6.51-point advantage from nominal GDP growth. Yet a given growth rate cuts more points from a larger opening debt ratio. To isolate these two channels, the analysis reconstructs each country's debt path from five inputs. With effective interest and nominal growth in decimal units, a positive primary deficit $p_t$ and the stock-flow adjustment $a_t$ both measured in points of GDP, the recursion is
+
+$$
+d_t = d_{t-1}\frac{1+i_t}{1+g_t}+p_t+a_t.
+$$
+
+The outcome is the change from the opening ratio to 2024. Starting with Germany, replace the initial debt ratio and the four entire annual series, one at a time, with their French counterparts. A Shapley decomposition averages each replacement's marginal effect over all $5!=120$ orders. The [implementation](attribution.py) evaluates 32 distinct combinations. A [separate test](test_attribution.py) enumerates every order. This procedure distributes interactions across inputs while keeping the timing of each national series intact.
+
+![Primary deficits and stock-flow adjustments widen the gap. The higher French opening debt ratio offsets 4.86 points.](figures/gap-attribution.png)
+
+**The opening stock changes the interpretation.** With all other inputs held at German values, switching to French growth adds 0.56 points. Across all replacement orders the mean is 0.74 points. France grew more slowly in nominal terms in 2022 (5.82% versus 8.01%) but faster in 2023 and 2024, explaining the sign reversal in shorter windows. Replacing the opening debt ratio subtracts 4.86 points because nominal growth exceeded the effective interest rate in each year in both countries. For fixed rates and growth, each extra point of opening debt changes the cumulative movement by $\prod_t [(1+i_t)/(1+g_t)]-1$. That multiplier is negative under every combination of the two countries’ rate and growth histories. France’s primary deficits add 5.70 points, stock-flow adjustments 3.23 and effective interest rates 0.99. Together the five unrounded contributions reconcile to the 5.81-point gap.
+
+| Base year to end-2024 | Gap | Opening debt | Interest rate | Growth | Primary deficit | Stock-flow |
+|---|---:|---:|---:|---:|---:|---:|
+| 2021 | 5.81 | −4.86 | 0.99 | 0.74 | 5.70 | 3.23 |
+| 2022 | 3.92 | −2.79 | 0.45 | −0.92 | 4.13 | 3.05 |
+| 2023 | 3.54 | −0.69 | 0.16 | −0.39 | 2.04 | 2.42 |
+
+All entries are percentage points, France minus Germany. Moving the start forward one year reverses the growth contribution. Primary deficits and stock-flow adjustments widen the gap in every window, with stock-flow adjustments taking the lead in 2024. The lines in the figure show sensitivity to replacement order. For primary deficits that range is just 5.68–5.72 points. The exercise holds the other paths fixed at each swap, so it measures accounting exposure without modelling how governments or bond markets would react. [Window estimates and single-factor swaps](results/gap-attribution.csv)
+
 ## 5. Debt stabilisation when nominal growth slows
 
-To isolate the growth sensitivity, the one-year scenarios use the end-2024 debt ratio as the starting stock, freeze the effective interest rate at its 2024 value ($r=I_{2024}/D_{2023}$), and set stock-flow adjustments to zero. For nominal GDP growth $g$, the debt-stabilising primary balance is $p^* = d_{2024}(r-g)/(1+g)$ in percent of GDP. Holding the 2024 primary balance constant gives the implied debt-ratio change in the last two columns.
+To isolate the growth sensitivity, the one-year scenarios use the end-2024 debt ratio as the starting stock, freeze the effective interest rate at its 2024 value ($r=I_{2024}/D_{2023}$), and set stock-flow adjustments to zero. For nominal GDP growth $g$, the debt-stabilising primary balance is $b^* = d_{2024}(r-g)/(1+g)$ in percent of GDP. Holding the 2024 primary balance constant gives the implied debt-ratio change in the last two columns.
 
 | Assumed nominal GDP growth | Germany: required balance (% GDP) | France: required balance (% GDP) | Germany: implied change (pp) | France: implied change (pp) |
 | ---: | ---: | ---: | ---: | ---: |

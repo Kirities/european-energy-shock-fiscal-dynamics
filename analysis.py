@@ -7,6 +7,7 @@ from itertools import product
 from math import isclose
 from pathlib import Path
 
+from attribution import compare
 import matplotlib
 
 matplotlib.use("Agg")
@@ -275,10 +276,43 @@ def plot_decomposition(contributions):
     )
 
 
+def plot_gap(rows):
+    fig, ax = plt.subplots(figsize=(10, 5.3))
+    fig.subplots_adjust(left=.25, right=.95, top=.75, bottom=.22)
+    rows = sorted(rows[:5], key=lambda r: r["contribution_pp"], reverse=True)
+    names = {"opening_debt": "Opening debt ratio", "effective_interest_pct": "Effective interest rate",
+             "nominal_gdp_growth_pct": "Nominal GDP growth", "primary_deficit_pp": "Primary deficit",
+             "stock_flow_pp": "Stock-flow adjustment"}
+    ax.axvline(0, color="#324658", lw=1)
+    for i, row in enumerate(rows):
+        x = row["contribution_pp"]
+        color = "#923e22" if x > 0 else "#106a75"
+        ax.hlines(i, 0, x, lw=11, color=color, alpha=.22)
+        ax.hlines(i, row["minimum_pp"], row["maximum_pp"], color=color, lw=2)
+        ax.scatter(x, i, s=66, color=color, zorder=3)
+        label_x = row["maximum_pp"] + .24 if x > 0 else row["minimum_pp"] - .24
+        ax.text(label_x, i, f"{x:+.2f}", va="center", ha="left" if x > 0 else "right",
+                weight="bold", color=color)
+    ax.set_yticks(range(5), [names[r["driver"]] for r in rows])
+    ax.set_ylim(4.55, -.55)
+    ax.set_xlim(min(r["minimum_pp"] for r in rows)-1.6, max(r["maximum_pp"] for r in rows)+1.5)
+    ax.set_xlabel("Contribution to the change in France’s debt ratio relative to Germany (pp)", labelpad=8)
+    ax.spines[:].set_visible(False)
+    ax.grid(axis="x", color="#dfe6eb")
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0, pad=7)
+    fig.text(.105, .83, f"End-2021 to end-2024    /    France minus Germany    /    Net gap  {rows[0]['gap_pp']:+.2f} pp",
+             color="#365267", fontsize=11)
+    save(fig, "gap-attribution.png", "What explains the gap in debt trajectories?",
+         "Eurostat fiscal accounts. Dots average all 120 replacement orders. Thin lines span the smallest and largest effects.")
+
+
 def main():
     annual, contributions, summaries, hicp, sensitivity = build_tables()
     for directory in ("results", "figures"):
         (ROOT / directory).mkdir(exist_ok=True)
+    effects = list(compare(annual, contributions))
+    write_csv("gap-attribution.csv", effects)
     for filename, rows in (
         ("annual-fiscal.csv", annual),
         ("debt-decomposition.csv", contributions),
@@ -297,6 +331,7 @@ def main():
     })
     plot_trajectories(annual, hicp)
     plot_decomposition(contributions)
+    plot_gap(effects)
     print(f"Validated {len(annual)} fiscal observations, {len(hicp)} HICP observations, "
           f"{len(contributions)} annual decompositions, and {len(sensitivity)} scenarios.")
 

@@ -18,16 +18,21 @@ Nominal GDP growth reduced France’s debt ratio by 17.05 percentage points over
 
 ![Annual debt-ratio contributions for Germany and France over 2022–2024. Nominal GDP growth pulls both ratios down. France’s rising deficit and a positive stock-flow adjustment more than offset its denominator effect in 2024.](figures/debt-decomposition.png)
 
+### The role of inherited debt
+
+Across all 120 orders of a [five-factor decomposition](results/gap-attribution.csv), France’s primary deficits widen the gap by 5.68–5.72 points. Its higher opening debt ratio offsets 4.86 points on average. [See the attribution chart](figures/gap-attribution.png).
+
 ## Reproduce the analysis
 
-From the repository root, using Python 3.12:
+From the repository root, using Python 3.14.7:
 
 ```bash
 python -m pip install -r requirements.txt
 python analysis.py
+python -m unittest -v
 ```
 
-The script reads the [archived Eurostat queries](data/sources.md) and rebuilds five CSV tables and two figures offline. It checks monthly panel coverage, the reconciliation of revenue and expenditure with net lending at published precision, and the annual and cumulative debt identities.
+The script reads the [archived Eurostat queries](data/sources.md) and rebuilds six CSV tables and three figures offline. It checks monthly panel coverage, the reconciliation of revenue and expenditure with net lending at published precision, and the annual and cumulative debt identities.
 
 - [Annual fiscal accounts](results/annual-fiscal.csv) and [monthly HICP](results/monthly-hicp.csv)
 - [Annual debt decomposition](results/debt-decomposition.csv) and [2022–2024 cumulative results](results/window-summary.csv)
