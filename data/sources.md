@@ -1,6 +1,6 @@
 # Eurostat source extracts
 
-[English report](../report.md) · [中文报告](../report.zh-CN.md)
+[中文说明](sources.zh-CN.md) · [English report](../report.md) · [中文报告](../report.zh-CN.md)
 
 The four JSON-stat files are Eurostat API responses retrieved on 2 December 2026 (Singapore time). The fiscal responses report an update timestamp of 21 October 2026 at 11:00 +0200. The historical HICP response reports 6 February 2026 at 23:00 +0100. The archived `prc_hicp_manr` series retains the historical ECOICOP classification used for crisis-period releases. All four extracts select Germany (DE) and France (FR).
 

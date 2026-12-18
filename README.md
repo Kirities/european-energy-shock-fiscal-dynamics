@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Full research report](report.md)
 
-This comparative fiscal study examines how Germany and France absorbed the 2022 European energy shock and why their public-debt ratios followed different paths. It combines monthly harmonised inflation with annual general-government accounts from 2019 to 2024, decomposes the change in debt ratios after 2021, and tests how weaker nominal growth alters the primary balance required to stabilise debt.
+Germany recorded the higher inflation peak during the European energy crisis. Yet from the end of 2021 to the end of 2024, its public debt fell by 5.96 percentage points of GDP while France’s fell by just 0.15 points. Nominal debt rose in both countries. What accounts for the difference?
 
 | Indicator | Germany | France |
 | --- | ---: | ---: |
@@ -12,7 +12,7 @@ This comparative fiscal study examines how Germany and France absorbed the 2022 
 | Primary balance, 2024 | −1.67% of GDP | −3.71% of GDP |
 | Debt ratio change in 2024 | −0.41 pp | +3.13 pp |
 
-Nominal GDP growth reduced both debt ratios over 2022–2024. France received a larger denominator effect, but its larger primary deficits, interest bill and different stock-flow adjustments absorbed that advantage. The 2024 rebound in French debt was the clearest sign of that reversal.
+Nominal GDP growth reduced France’s debt ratio by 17.05 percentage points over three years, compared with 10.54 points in Germany. Primary deficits and interest added back 15.87 points in France and 6.80 in Germany. Stock-flow adjustments widened the gap further, adding 1.03 points in France and subtracting 2.22 in Germany.
 
 ![Annual debt-ratio contributions for Germany and France over 2022–2024. Nominal GDP growth pulls both ratios down. France’s rising deficit and a positive stock-flow adjustment more than offset its denominator effect in 2024.](figures/debt-decomposition.png)
 
