@@ -1,6 +1,10 @@
-# Public debt after the European energy shock: a five-factor decomposition for Germany and France
+# The Energy Shock and Public Debt Dynamics in Germany and France
+
+*A five-factor decomposition of debt trajectories and fiscal stabilisation, 2019–2024*
 
 [中文报告](report.zh-CN.md) · [Repository overview](README.md)
+
+**Keywords**  Debt dynamics · Shapley decomposition · Primary balance
 
 ## Abstract
 
@@ -39,7 +43,7 @@ German HICP inflation peaked at 11.6% in October 2022. French inflation reached 
 
 The pandemic set the starting conditions. Germany's debt ratio increased from 58.35% in 2019 to 67.52% in 2020. France's increased from 98.16% to 114.91%. Both deficits narrowed from 2021 to 2022, then widened in 2023 and 2024. Between 2022 and 2024, Germany's expenditure rose from 48.3% to 49.0% of GDP while revenue slipped from 46.5% to 46.2%. In France, spending fell from 58.4% to 57.0% of GDP and revenue fell further, from 53.7% to 51.2%. That combination widened the French deficit despite a lower expenditure share. [Annual fiscal accounts](results/annual-fiscal.csv)
 
-## 4. Why the debt ratios diverged
+## 4. Contributions to changes in the debt ratio
 
 | Cumulative contribution, 2022–2024 (percentage points) | Germany | France |
 | --- | ---: | ---: |
@@ -90,6 +94,10 @@ To isolate the growth sensitivity, the one-year scenarios use the end-2024 debt 
 | 5% | −1.90 | −3.28 | −0.23 | +0.43 |
 
 At 3% nominal growth, both countries would need a stronger primary balance than they recorded in 2024. The gap is 0.92 percentage points of GDP for Germany and 2.55 for France. At 5%, France's 2024 primary deficit still exceeds the stabilising threshold. These are one-year conditional calculations. [Scenario data](results/stabilization-sensitivity.csv)
+
+### 5.1 Nominal growth required for debt stabilisation
+
+The same debt identity can be solved for the growth rate that would keep the debt ratio constant. Write d for opening debt as a share of GDP, b for the primary surplus on the same scale and i for the effective interest rate in decimal units. With zero stock-flow adjustment, the threshold is (id − b) / (d + b). Holding 2024 balances and rates fixed gives 4.59% for Germany and 5.41% for France. The 5% scenario falls between these thresholds, which explains why the two debt ratios move in opposite directions at that growth rate. [Underlying estimates](results/stabilization-sensitivity.csv)
 
 ## 6. Policy choices and fiscal implications
 
