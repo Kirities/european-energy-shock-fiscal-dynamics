@@ -8,13 +8,13 @@
 
 ## 1. 比较框架
 
-德国与法国同属欧元区，面对相同的欧洲央行货币政策，但两国在危机前的能源结构和财政状况不同，缓冲终端能源价格上涨的工具也不同。德国对俄罗斯天然气的依赖，以及核电在法国电力系统中的地位，是选取两国作为比较对象的重要背景。研究从居民能源成本出发，考察财政政策承接冲击的方式，再追踪财政流量如何体现于公共债务存量。 [国际能源署德国报告](https://www.iea.org/reports/germany-2020) · [国际能源署法国报告](https://www.iea.org/reports/france-2021) · [国际货币基金组织德国第四条款磋商报告](https://www.elibrary.imf.org/view/journals/002/2023/258/article-A001-en.xml)
+德国与法国同属欧元区，面对相同的欧洲央行货币政策，但两国在危机前的能源结构和财政状况不同，缓冲终端能源价格上涨的工具也不同。德国对俄罗斯天然气的依赖，以及核电在法国电力系统中的地位，是选取两国作为比较对象的重要背景。研究从居民能源成本出发，考察财政政策承接冲击的方式，再追踪财政流量如何体现于公共债务存量。 [国际能源署德国报告](https://www.iea.org/reports/germany-2020) · [国际能源署法国报告](https://www.iea.org/reports/france-2021) · [国际货币基金组织德国第四条款磋商报告](https://doi.org/10.5089/9798400245077.002) [IMF, Germany 2022 Article IV, §3](https://www.elibrary.imf.org/view/journals/002/2022/229/article-A001-en.xml)
 
 2019—2024 年的观察期涵盖疫情前基准、疫情期间的财政扩张，以及能源冲击和后续的通胀回落。债务比较以 2021 年末存量为起点，重点分解 2022—2024 年的变动。 [年度分解数据](results/debt-decomposition.csv)
 
 ## 2. 指标与核算方法
 
-价格指标采用 Eurostat 公布的全品类调和消费者价格指数（HICP）月度同比增速。财政流量与债务按 ESA 2010 的一般政府部门（S.13）统计。马斯特里赫特口径债务是按名义价值计量的年末合并总债务，债务率以当年名义 GDP 为分母。净贷出／净借入（B.9）表示总体财政余额，加回利息支出（D.41）得到初级财政余额，正值表示盈余。B.9 包含资本交易，与国民账户中的政府储蓄是不同的统计量。 [数据与变量定义](data/sources.zh-CN.md) · [Eurostat 过度赤字程序统计方法](https://ec.europa.eu/eurostat/web/government-finance-statistics/excessive-deficit-procedure)
+价格指标采用 Eurostat 公布的全品类调和消费者价格指数（HICP）月度同比增速。财政流量与债务按 ESA 2010 的一般政府部门（S.13）统计。马斯特里赫特口径债务是按名义价值计量的年末合并总债务，债务率以当年名义 GDP 为分母。净贷出／净借入（B.9）表示总体财政余额，加回利息支出（D.41）得到初级财政余额，正值表示盈余。B.9 包含资本交易，与国民账户中的政府储蓄是不同的统计量。 [数据与变量定义](data/sources.zh-CN.md) · [Eurostat 过度赤字程序统计方法](https://ec.europa.eu/eurostat/web/government-finance-statistics/excessive-deficit-procedure) · [Eurostat 债务定义](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary%3AGeneral_government_debt)
 
 令 $D_t$ 为年末债务，$Y_t$ 为名义 GDP，$B_t$ 为净贷出，$I_t$ 为利息支出，$g_t=Y_t/Y_{t-1}-1$ 为名义 GDP 增速。存量—流量调整定义为 $S_t=D_t-D_{t-1}+B_t$。以 GDP 百分点表示的年度恒等式为
 
@@ -35,7 +35,7 @@ $$
 
 **图 1。** 月度 HICP 同比增速与年度一般政府债务率、财政余额。阴影对应俄罗斯全面入侵乌克兰的月份，当时通胀已经在加速。
 
-德国 HICP 同比增速于 2022 年 10 月升至 11.6% 的峰值，法国同月为 7.1%，样本期内的峰值为 2023 年 2 月的 7.3%。两国峰值的时间和幅度均有差异，通胀在 2023 年内逐步回落。 [Eurostat 2022 年 10 月 HICP 公报](https://ec.europa.eu/eurostat/en/web/products-euro-indicators/-/2-17112022-ap) · [月度数据](results/monthly-hicp.csv)
+德国 HICP 同比增速于 2022 年 10 月升至 11.6% 的峰值，法国同月为 7.1%，样本期内的峰值为 2023 年 2 月的 7.3%。两国峰值的时间和幅度均有差异，通胀在 2023 年内逐步回落。 [Eurostat 2022 年 10 月 HICP 公报](https://ec.europa.eu/eurostat/documents/2995521/15265521/2-17112022-AP-EN.pdf/) · [月度数据](results/monthly-hicp.csv)
 
 疫情时期的财政扩张抬高了初始债务率。德国债务率由 2019 年的 58.35% 升至 2020 年的 67.52%，法国由 98.16% 升至 114.91%。两国赤字在 2022 年较 2021 年收窄，随后连续两年扩大。2022—2024 年，德国支出占 GDP 的比重由 48.3% 升至 49.0%，收入占比由 46.5% 降至 46.2%。法国支出占比由 58.4% 降至 57.0%，收入占比则从 53.7% 降至 51.2%。因此，法国支出占比下降的同时，赤字仍因收入占比下降得更多而扩大。 [年度财政账户](results/annual-fiscal.csv)
 
@@ -67,7 +67,7 @@ $$
 d_t = d_{t-1}\frac{1+i_t}{1+g_t}+p_t+a_t.
 $$
 
-以德国为起点，依次将期初债务率以及四条完整的年度序列换成法国的对应值，每次记录期初至 2024 年末债务率变动幅度的变化。Shapley 分解对 $5!=120$ 种替换顺序取平均，将交互影响分摊给相关因素，同时保留各序列的时间顺序。[计算模块](attribution.py)只需要计算 32 种不同的组合，[独立测试](test_attribution.py)则逐一枚举所有替换顺序。
+以德国为起点，依次将期初债务率以及四条完整的年度序列换成法国的对应值，每次记录期初至 2024 年末债务率变动幅度的变化。Shapley 分解对 $5!=120$ 种替换顺序取平均，将交互影响分摊给相关因素，同时保留各序列的时间顺序。[计算模块](attribution.py)只需要计算 32 种不同的组合，[独立测试](test_attribution.py)则逐一枚举所有替换顺序。 [Shapley (1953), pp. 307–318](https://doi.org/10.1515/9781400881970-018)
 
 ![初级赤字和存量—流量调整扩大两国差距，法国较高的期初债务率抵消其中 4.86 个百分点。](figures/gap-attribution.png)
 
@@ -95,7 +95,7 @@ $$
 
 ## 6. 政策选择与财政含义
 
-**能源救助。** 德国为符合条件的较小用户设定了基本用量额度，对额度内的燃气和电力分别采用每千瓦时 0.12 和 0.40 欧元的参考限价。法国直接干预受管制的能源价格。法国央行模型估计，与其设定的反事实情景相比，限价措施使 2022—2023 年的累计 HICP 通胀降低 2.2 个百分点。评估未来能源支持政策时，应同时比较补助的分配、边际节能激励，以及包括对供应商补偿在内的总财政成本。英国 400 英镑能源账单补助覆盖面较广，同时设有单独的收入审查型补助，体现了普惠账单补贴与定向转移并行的政策设计。 [德国 2023 年稳定计划](https://www.bundesfinanzministerium.de/Content/EN/Downloads/Public-Finances/Stability-Programmes/german-stability-programme-2023.pdf?__blob=publicationFile&v=3) · [法国央行第 253/4 号公报](https://www.banque-france.fr/system/files/2024-07/824023_BDF253_4_EN_tariff_shield_Vfinale.pdf) · [英国政府生活成本支持说明](https://www.gov.uk/government/publications/cost-of-living-support/cost-of-living-support-factsheet-26-may-2022)
+**能源救助。** 德国为符合条件的较小用户设定了基本用量额度，对额度内的燃气和电力分别采用每千瓦时 0.12 和 0.40 欧元的参考限价。法国直接干预受管制的能源价格。法国央行模型估计，与其设定的反事实情景相比，限价措施使 2022—2023 年的累计 HICP 通胀降低 2.2 个百分点。评估未来能源支持政策时，应同时比较补助的分配、边际节能激励，以及包括对供应商补偿在内的总财政成本。英国 400 英镑能源账单补助覆盖面较广，同时设有单独的收入审查型补助，体现了普惠账单补贴与定向转移并行的政策设计。 [德国 2023 年稳定计划](https://www.bundesfinanzministerium.de/Content/EN/Downloads/Public-Finances/Stability-Programmes/german-stability-programme-2023.pdf?__blob=publicationFile&v=2#page=27) · [法国央行第 253/4 号公报](https://www.banque-france.fr/system/files/2024-07/824023_BDF253_4_EN_tariff_shield_Vfinale.pdf) · [英国政府生活成本支持说明](https://www.gov.uk/government/publications/cost-of-living-support/cost-of-living-support-factsheet-26-may-2022)
 
 **再融资与财政监督。** 欧洲央行存款便利利率从 2022 年 7 月加息前的 −0.50% 升至 2023 年 9 月的 4.00%。政策利率向公共利息支出的传导取决于债务期限、指数化安排及再融资计划。德国联邦审计院已评估国防和危机救助专项基金对预算透明度的影响。合并披露已承诺支出、实际拨款和剩余融资需求，有助于追踪基金对财政的影响。对法国而言，多年期支出审查与明确的初级余额目标，有助于在年度预算中体现低增长情景的财政压力。 [欧洲央行关键利率](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.pl.html) · [德国联邦审计院专项基金报告](https://bundesrechnungshof.de/berichte/sondervermoegen-des-bundes-und-die-damit-verbundenen-auswirkungen-auf-die-haushaltstransparenz-sowie-die-funktionsfaehigkeit-der-schuldenregel)
 

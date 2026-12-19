@@ -22,3 +22,12 @@ The script expands the API dimensions, checks for missing selected values, retai
 | [Debt decomposition](../results/debt-decomposition.csv) | Annual nominal GDP growth and effective interest rate in percent. Debt changes and stock-flow adjustments are also given in million euros. Contribution columns are percentage points of GDP and sum to the ratio change before rounding. |
 | [Cumulative results](../results/window-summary.csv) | End-2021 and end-2024 ratios, cumulative contributions from 2022–2024, nominal debt change in million euros, and HICP peak within the complete monthly window. |
 | [Stabilisation scenarios](../results/stabilization-sensitivity.csv) | Starting debt, nominal growth, the frozen effective interest rate, the required primary balance and the implied ratio change at the observed 2024 primary balance. A positive required balance denotes a surplus. |
+| [Cross-country attribution](../results/gap-attribution.csv) | Five factors, three starting years, mean and range of marginal effects in percentage points. |
+
+## Release reconciliation
+
+On 19 December 2026, all four Eurostat API responses matched the archived coordinates, values and flags. The **216 observations** comprise 12 GDP levels, 36 debt, balance and interest observations, 24 revenue and expenditure ratios, and 144 monthly inflation rates. Run [`python verify_sources.py`](../verify_sources.py) from the project root for a fresh comparison. The command leaves archived inputs untouched.
+
+The October 2026 EDP release gives 2024 debt ratios of 61.4% and 112.6% for Germany and France at one decimal place. The report calculates 61.42% and 112.63% from the underlying amounts. The October 2022 inflation release independently prints 11.6% and 7.1% for the same two countries. The French February 2023 peak comes from the full monthly panel.
+
+The five-factor attribution adapts L. S. Shapley (1953), [A Value for n-Person Games](https://doi.org/10.1515/9781400881970-018), in *Contributions to the Theory of Games II*, pp. 307–318. National paths and the choice of replacement factors are specific to this analysis.
